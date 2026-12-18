@@ -135,6 +135,7 @@ function setCal(id){$('calId').value=id;const f=$('cal');
   if(!id){f.srcdoc='<p style="font:15px sans-serif;padding:20px;color:#333">Kirjoita alle Google-kalenterisi tunnus (yleensä Gmail-osoitteesi) ja paina Tallenna. Tunnus tallentuu vain tähän selaimeen.</p>';return}
   f.removeAttribute('srcdoc');const t=new Date();
   f.src='https://calendar.google.com/calendar/embed?'+id.split(',').map(s=>s.trim()).filter(Boolean).map(s=>'src='+encodeURIComponent(s)).join('&')+'&ctz=Europe%2FHelsinki&mode=AGENDA&dates='+ymd(t)+'/'+ymd(addDays(t,2))+'&hl=fi&showTitle=0&showPrint=0&showTabs=0&showCalendars=0&showNav=0&showDate=0&showTz=0'}
+if(location.hash.startsWith('#c=')){try{ls.set('calId',decodeURIComponent(location.hash.slice(3)))}catch(e){}history.replaceState(null,'',location.pathname)}
 setCal(ls.get('calId',''));
 $('calForm').onsubmit=e=>{e.preventDefault();const v=$('calId').value.trim();ls.set('calId',v);setCal(v)};
 
