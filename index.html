@@ -60,7 +60,7 @@ main{display:grid;gap:12px;grid-template-columns:minmax(0,1.05fr) minmax(0,1.35f
 <section class="card c-cal" aria-labelledby="ch">
   <h2 id="ch">Tapahtumat · tänään ja huomenna</h2>
   <div class="calbox"><iframe id="cal" title="Google-kalenteri"></iframe></div>
-  <form class="calbar" id="calForm"><input id="calId" aria-label="Kalenterin tunnus" placeholder="Kalenterin tunnus (Gmail)"><button>Tallenna</button></form>
+  <form class="calbar" id="calForm"><input id="calId" aria-label="Kalenterin tunnus" placeholder="Kalenterien tunnukset pilkulla erotettuna"><button>Tallenna</button></form>
 </section>
 
 <style>
@@ -134,7 +134,7 @@ function ymd(d){return d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())}
 function setCal(id){$('calId').value=id;const f=$('cal');
   if(!id){f.srcdoc='<p style="font:15px sans-serif;padding:20px;color:#333">Kirjoita alle Google-kalenterisi tunnus (yleensä Gmail-osoitteesi) ja paina Tallenna. Tunnus tallentuu vain tähän selaimeen.</p>';return}
   f.removeAttribute('srcdoc');const t=new Date();
-  f.src='https://calendar.google.com/calendar/embed?src='+encodeURIComponent(id)+'&ctz=Europe%2FHelsinki&mode=AGENDA&dates='+ymd(t)+'/'+ymd(addDays(t,2))+'&hl=fi&showTitle=0&showPrint=0&showTabs=0&showCalendars=0&showNav=0&showDate=0&showTz=0'}
+  f.src='https://calendar.google.com/calendar/embed?'+id.split(',').map(s=>s.trim()).filter(Boolean).map(s=>'src='+encodeURIComponent(s)).join('&')+'&ctz=Europe%2FHelsinki&mode=AGENDA&dates='+ymd(t)+'/'+ymd(addDays(t,2))+'&hl=fi&showTitle=0&showPrint=0&showTabs=0&showCalendars=0&showNav=0&showDate=0&showTz=0'}
 setCal(ls.get('calId',''));
 $('calForm').onsubmit=e=>{e.preventDefault();const v=$('calId').value.trim();ls.set('calId',v);setCal(v)};
 
